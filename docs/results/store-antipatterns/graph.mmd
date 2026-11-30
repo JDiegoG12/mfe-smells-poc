@@ -1,0 +1,21 @@
+flowchart LR
+  mfe_account["account<br/>1.0.0"]
+  mfe_cart["cart<br/>no version"]
+  mfe_catalog["catalog<br/>1.0.0"]
+  mfe_common["common<br/>1.0.0"]
+  mfe_shell["shell<br/>1.0.0 (host)"]
+  mfe_account -->|"MiniCart"| mfe_cart
+  mfe_account -->|"ProductCard"| mfe_catalog
+  mfe_account -->|"Button, PriceTag"| mfe_common
+  mfe_cart -->|"ProductCard"| mfe_catalog
+  mfe_cart -->|"Button, PriceTag"| mfe_common
+  mfe_catalog -->|"MiniCart"| mfe_cart
+  mfe_catalog -->|"Button, PriceTag"| mfe_common
+  mfe_shell -->|"AccountPage"| mfe_account
+  mfe_shell -->|"CartPage, MiniCart"| mfe_cart
+  mfe_shell -->|"ProductList"| mfe_catalog
+  linkStyle 3,5 stroke:#c0392b,stroke-width:3px
+  classDef finding fill:#fdecea,stroke:#c0392b,stroke-width:2px,color:#1a1a1a
+  classDef host fill:#eef3f8,stroke:#4a6785,color:#1a1a1a
+  class mfe_shell host
+  class mfe_account,mfe_cart,mfe_catalog finding
