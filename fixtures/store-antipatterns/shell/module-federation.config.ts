@@ -11,6 +11,10 @@ export default createModuleFederationConfig({
   // archives are redundant; fetching them across remotes slows the dev servers
   // down and fails outright when the remote graph has a cycle.
   dts: false,
+  // version-first, the default, loads every remote entry at start-up to negotiate
+  // shared versions; with a remote cycle that initialisation waits on itself and
+  // the built store renders a blank page. loaded-first only loads what is used.
+  shareStrategy: 'loaded-first',
   shared: {
     react: { singleton: true, requiredVersion: '19.3.1' },
     'react-dom': { singleton: true, requiredVersion: '19.3.1' },
