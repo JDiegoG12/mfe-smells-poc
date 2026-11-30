@@ -149,7 +149,19 @@ export default defineConfig([
     },
   },
 
-  // React rules apply only to the example stores.
+  // ts-morph builds its node classes from mixins (`class X extends XBase`, where
+  // the base is an intersection of constructors), so this rule cannot follow a
+  // node back to the `Node` class and flags every type guard call as unsafe.
+  {
+    files: [
+      'packages/analyzer/src/config-literals.ts',
+      'packages/analyzer/src/config-reader.ts',
+      'packages/analyzer/src/import-scanner.ts',
+    ],
+    rules: {
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
+    },
+  }, // React rules apply only to the example stores.
   {
     files: ['fixtures/**/*.{ts,tsx}'],
     extends: [
