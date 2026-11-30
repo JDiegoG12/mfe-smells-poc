@@ -67,6 +67,13 @@ interdependencia. En `store-clean` solo consume `common`.
 
 Los demas microfrontends siguen versionados y servidos bajo su ruta `/<nombre>/1.0.0/`.
 
+Cada punto de codigo de la tabla lleva el comentario
+`// INTENTIONAL ANTI-PATTERN: no-versioning (see ground-truth.json)`. La excepcion es
+`cart/package.json`: JSON no admite comentarios, asi que esa marca no se puede poner ahi. La
+**ausencia** del campo `version` en ese archivo tambien es parte del anti-patron, y es la causa
+que el contrato (seccion 2.4) revisa primero: sin `version`, `cart` no esta versionado aunque sus
+URL tuvieran un segmento de version.
+
 ## Como ejecutarla
 
 Desde la raiz del repositorio:

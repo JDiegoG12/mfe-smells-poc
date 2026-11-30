@@ -5,6 +5,7 @@ import { pluginReact } from '@rsbuild/plugin-react';
 import moduleFederationConfig from './module-federation.config';
 
 const PORT = 3102;
+// INTENTIONAL ANTI-PATTERN: no-versioning (see ground-truth.json)
 const BASE_PATH = '/cart';
 const ASSET_PREFIX = `http://localhost:${String(PORT)}${BASE_PATH}/`;
 
