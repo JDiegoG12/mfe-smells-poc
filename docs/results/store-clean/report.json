@@ -1,0 +1,303 @@
+{
+  "tool": "mfe-smells",
+  "toolVersion": "0.1.0",
+  "analyzedPath": "fixtures/store-clean",
+  "analyzedAt": "2026-11-30T04:39:08.114Z",
+  "durationMs": 35,
+  "parameters": {
+    "hubThreshold": 3
+  },
+  "microfrontends": [
+    {
+      "name": "account",
+      "version": "1.0.0",
+      "isHost": false,
+      "exposes": [
+        {
+          "name": "AccountPage",
+          "path": "./src/components/account-page.tsx"
+        }
+      ],
+      "remotes": [
+        {
+          "name": "common",
+          "url": "common@http://localhost:3004/common/1.0.0/mf-manifest.json"
+        }
+      ],
+      "shared": [
+        {
+          "name": "react",
+          "requiredVersion": "19.3.1",
+          "singleton": true
+        },
+        {
+          "name": "react-dom",
+          "requiredVersion": "19.3.1",
+          "singleton": true
+        }
+      ],
+      "remoteImports": [
+        {
+          "remote": "common",
+          "module": "Button",
+          "file": "account/src/components/account-page.tsx",
+          "line": 1,
+          "kind": "static"
+        },
+        {
+          "remote": "common",
+          "module": "PriceTag",
+          "file": "account/src/components/account-page.tsx",
+          "line": 2,
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "name": "cart",
+      "version": "1.0.0",
+      "isHost": false,
+      "exposes": [
+        {
+          "name": "CartPage",
+          "path": "./src/components/cart-page.tsx"
+        },
+        {
+          "name": "MiniCart",
+          "path": "./src/components/mini-cart.tsx"
+        }
+      ],
+      "remotes": [
+        {
+          "name": "common",
+          "url": "common@http://localhost:3004/common/1.0.0/mf-manifest.json"
+        }
+      ],
+      "shared": [
+        {
+          "name": "react",
+          "requiredVersion": "19.3.1",
+          "singleton": true
+        },
+        {
+          "name": "react-dom",
+          "requiredVersion": "19.3.1",
+          "singleton": true
+        }
+      ],
+      "remoteImports": [
+        {
+          "remote": "common",
+          "module": "Button",
+          "file": "cart/src/components/cart-page.tsx",
+          "line": 1,
+          "kind": "static"
+        },
+        {
+          "remote": "common",
+          "module": "PriceTag",
+          "file": "cart/src/components/cart-page.tsx",
+          "line": 2,
+          "kind": "static"
+        },
+        {
+          "remote": "common",
+          "module": "PriceTag",
+          "file": "cart/src/components/mini-cart.tsx",
+          "line": 1,
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "name": "catalog",
+      "version": "1.0.0",
+      "isHost": false,
+      "exposes": [
+        {
+          "name": "ProductCard",
+          "path": "./src/components/product-card.tsx"
+        },
+        {
+          "name": "ProductList",
+          "path": "./src/components/product-list.tsx"
+        }
+      ],
+      "remotes": [
+        {
+          "name": "common",
+          "url": "common@http://localhost:3004/common/1.0.0/mf-manifest.json"
+        }
+      ],
+      "shared": [
+        {
+          "name": "react",
+          "requiredVersion": "19.3.1",
+          "singleton": true
+        },
+        {
+          "name": "react-dom",
+          "requiredVersion": "19.3.1",
+          "singleton": true
+        }
+      ],
+      "remoteImports": [
+        {
+          "remote": "common",
+          "module": "Button",
+          "file": "catalog/src/components/product-card.tsx",
+          "line": 1,
+          "kind": "static"
+        },
+        {
+          "remote": "common",
+          "module": "PriceTag",
+          "file": "catalog/src/components/product-card.tsx",
+          "line": 2,
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "name": "common",
+      "version": "1.0.0",
+      "isHost": false,
+      "exposes": [
+        {
+          "name": "Button",
+          "path": "./src/components/button.tsx"
+        },
+        {
+          "name": "PriceTag",
+          "path": "./src/components/price-tag.tsx"
+        }
+      ],
+      "remotes": [],
+      "shared": [
+        {
+          "name": "react",
+          "requiredVersion": "19.3.1",
+          "singleton": true
+        },
+        {
+          "name": "react-dom",
+          "requiredVersion": "19.3.1",
+          "singleton": true
+        }
+      ],
+      "remoteImports": []
+    },
+    {
+      "name": "shell",
+      "version": "1.0.0",
+      "isHost": true,
+      "exposes": [],
+      "remotes": [
+        {
+          "name": "account",
+          "url": "account@http://localhost:3003/account/1.0.0/mf-manifest.json"
+        },
+        {
+          "name": "cart",
+          "url": "cart@http://localhost:3002/cart/1.0.0/mf-manifest.json"
+        },
+        {
+          "name": "catalog",
+          "url": "catalog@http://localhost:3001/catalog/1.0.0/mf-manifest.json"
+        }
+      ],
+      "shared": [
+        {
+          "name": "react",
+          "requiredVersion": "19.3.1",
+          "singleton": true
+        },
+        {
+          "name": "react-dom",
+          "requiredVersion": "19.3.1",
+          "singleton": true
+        }
+      ],
+      "remoteImports": [
+        {
+          "remote": "catalog",
+          "module": "ProductList",
+          "file": "shell/src/app.tsx",
+          "line": 8,
+          "kind": "dynamic"
+        },
+        {
+          "remote": "cart",
+          "module": "CartPage",
+          "file": "shell/src/app.tsx",
+          "line": 9,
+          "kind": "dynamic"
+        },
+        {
+          "remote": "account",
+          "module": "AccountPage",
+          "file": "shell/src/app.tsx",
+          "line": 10,
+          "kind": "dynamic"
+        },
+        {
+          "remote": "cart",
+          "module": "MiniCart",
+          "file": "shell/src/components/header.tsx",
+          "line": 1,
+          "kind": "static"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "account",
+      "to": "common",
+      "modules": [
+        "Button",
+        "PriceTag"
+      ]
+    },
+    {
+      "from": "cart",
+      "to": "common",
+      "modules": [
+        "Button",
+        "PriceTag"
+      ]
+    },
+    {
+      "from": "catalog",
+      "to": "common",
+      "modules": [
+        "Button",
+        "PriceTag"
+      ]
+    },
+    {
+      "from": "shell",
+      "to": "account",
+      "modules": [
+        "AccountPage"
+      ]
+    },
+    {
+      "from": "shell",
+      "to": "cart",
+      "modules": [
+        "CartPage",
+        "MiniCart"
+      ]
+    },
+    {
+      "from": "shell",
+      "to": "catalog",
+      "modules": [
+        "ProductList"
+      ]
+    }
+  ],
+  "findings": [],
+  "warnings": []
+}

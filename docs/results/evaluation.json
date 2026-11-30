@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-11-30T04:39:08.511Z",
+  "environment": {
+    "nodeVersion": "v24.20.0",
+    "analyzerVersion": "0.1.0",
+    "os": {
+      "platform": "win32",
+      "release": "10.0.26300",
+      "arch": "x64"
+    },
+    "cpu": {
+      "model": "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics",
+      "logicalCores": 12
+    },
+    "totalMemoryGiB": 15.3
+  },
+  "parameters": {
+    "hubThreshold": 3,
+    "runsPerStore": 10
+  },
+  "stores": [
+    {
+      "store": "store-clean",
+      "storePath": "fixtures/store-clean",
+      "expected": [],
+      "found": [],
+      "match": {
+        "truePositives": [],
+        "falsePositives": [],
+        "falseNegatives": []
+      },
+      "counts": {
+        "truePositives": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0
+      },
+      "precision": "N/A",
+      "recall": "N/A",
+      "timing": {
+        "samplesMs": [
+          118.13,
+          42.24,
+          39.28,
+          42.84,
+          36.58,
+          35.01,
+          32.48,
+          34.97,
+          32.52,
+          34.96
+        ],
+        "medianMs": 35.8,
+        "minMs": 32.48,
+        "maxMs": 118.13
+      },
+      "isDeterministic": true,
+      "warningCount": 0
+    },
+    {
+      "store": "store-antipatterns",
+      "storePath": "fixtures/store-antipatterns",
+      "expected": [
+        {
+          "type": "cyclic-dependency",
+          "microfrontends": [
+            "cart",
+            "catalog"
+          ]
+        },
+        {
+          "type": "hub-like-dependency",
+          "microfrontends": [
+            "account"
+          ]
+        },
+        {
+          "type": "no-versioning",
+          "microfrontends": [
+            "cart"
+          ]
+        }
+      ],
+      "found": [
+        {
+          "type": "cyclic-dependency",
+          "microfrontends": [
+            "cart",
+            "catalog"
+          ]
+        },
+        {
+          "type": "hub-like-dependency",
+          "microfrontends": [
+            "account"
+          ]
+        },
+        {
+          "type": "no-versioning",
+          "microfrontends": [
+            "cart"
+          ]
+        }
+      ],
+      "match": {
+        "truePositives": [
+          {
+            "type": "cyclic-dependency",
+            "microfrontends": [
+              "cart",
+              "catalog"
+            ]
+          },
+          {
+            "type": "hub-like-dependency",
+            "microfrontends": [
+              "account"
+            ]
+          },
+          {
+            "type": "no-versioning",
+            "microfrontends": [
+              "cart"
+            ]
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": []
+      },
+      "counts": {
+        "truePositives": 3,
+        "falsePositives": 0,
+        "falseNegatives": 0
+      },
+      "precision": 1,
+      "recall": 1,
+      "timing": {
+        "samplesMs": [
+          42.51,
+          37.79,
+          36.37,
+          40.35,
+          35.67,
+          35.01,
+          31.83,
+          33.47,
+          29.09,
+          31.04
+        ],
+        "medianMs": 35.34,
+        "minMs": 29.09,
+        "maxMs": 42.51
+      },
+      "isDeterministic": true,
+      "warningCount": 0
+    }
+  ],
+  "total": {
+    "counts": {
+      "truePositives": 3,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    "precision": 1,
+    "recall": 1,
+    "medianTimeSumMs": 71.14
+  }
+}
