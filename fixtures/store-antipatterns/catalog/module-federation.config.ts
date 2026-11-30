@@ -9,6 +9,7 @@ export default createModuleFederationConfig({
   remotes: {
     common: 'common@http://localhost:3104/common/1.0.0/mf-manifest.json',
     // INTENTIONAL ANTI-PATTERN: cyclic-dependency (see ground-truth.json)
+    // INTENTIONAL ANTI-PATTERN: no-versioning (see ground-truth.json)
     cart: 'cart@http://localhost:3102/cart/mf-manifest.json',
   },
   // Remote types are hand written in src/remotes.d.ts, so the generated type

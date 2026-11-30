@@ -4,6 +4,7 @@ export default createModuleFederationConfig({
   name: 'shell',
   remotes: {
     catalog: 'catalog@http://localhost:3101/catalog/1.0.0/mf-manifest.json',
+    // INTENTIONAL ANTI-PATTERN: no-versioning (see ground-truth.json)
     cart: 'cart@http://localhost:3102/cart/mf-manifest.json',
     account: 'account@http://localhost:3103/account/1.0.0/mf-manifest.json',
   },
