@@ -79,7 +79,7 @@ El proyecto `fixtures/store-antipatterns` contiene **anti-patrones de arquitectu
 // INTENTIONAL ANTI-PATTERN: cyclic-dependency (see ground-truth.json)
 ```
 
-Fuera de esa carpeta no debe existir ningún anti-patrón.
+Fuera de esa carpeta no debe existir ningún anti-patrón, con una excepción: las mini tiendas de `packages/analyzer/test/projects/`. Son datos de prueba del analizador, que no puede probarse sin ejemplos de cada anti-patrón (ciclos, hubs, microfrontends sin versionar o configuraciones no literales). No forman parte de ninguna tienda, no se ejecutan y quedan fuera de ESLint porque algunas son inválidas a propósito.
 
 ## 4. Git y GitHub
 
