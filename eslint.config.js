@@ -93,6 +93,8 @@ export default defineConfig([
     '**/coverage/**',
     '**/mfe-smells-report/**',
     'docs/results/**',
+    // Mini stores the analyzer tests read as data; some are invalid on purpose.
+    'packages/analyzer/test/projects/**',
     'pnpm-lock.yaml',
   ]),
 
@@ -161,7 +163,9 @@ export default defineConfig([
     rules: {
       '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
     },
-  }, // React rules apply only to the example stores.
+  },
+
+  // React rules apply only to the example stores.
   {
     files: ['fixtures/**/*.{ts,tsx}'],
     extends: [
