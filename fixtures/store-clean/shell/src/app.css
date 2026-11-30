@@ -1,0 +1,9 @@
+.shell-main {
+  padding: 1.5rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.shell-fallback {
+  color: var(--mfe-muted);
+}
