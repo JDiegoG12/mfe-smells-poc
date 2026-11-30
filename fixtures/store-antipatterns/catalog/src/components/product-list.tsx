@@ -1,10 +1,12 @@
-// INTENTIONAL ANTI-PATTERN: cyclic-dependency (see ground-truth.json)
-import MiniCart from 'cart/MiniCart';
+import { Suspense, lazy } from 'react';
 import type { ReactElement } from 'react';
 
 import { PRODUCTS } from '../data/products';
 import { ProductCard } from './product-card';
 import './product-list.css';
+
+// INTENTIONAL ANTI-PATTERN: cyclic-dependency (see ground-truth.json)
+const MiniCart = lazy(async () => import('cart/MiniCart'));
 
 /**
  * Catalogue screen: the list of products on sale.
@@ -21,7 +23,9 @@ export function ProductList(): ReactElement {
         ))}
       </div>
       <aside className="catalog-screen__aside">
-        <MiniCart />
+        <Suspense fallback={<span>Cargando carrito...</span>}>
+          <MiniCart />
+        </Suspense>
       </aside>
     </section>
   );

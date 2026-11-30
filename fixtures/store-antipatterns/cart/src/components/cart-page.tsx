@@ -1,11 +1,13 @@
-// INTENTIONAL ANTI-PATTERN: cyclic-dependency (see ground-truth.json)
-import ProductCard from 'catalog/ProductCard';
 import Button from 'common/Button';
 import PriceTag from 'common/PriceTag';
+import { Suspense, lazy } from 'react';
 import type { ReactElement } from 'react';
 
 import { totalInCents, useCartLines } from '../cart-state';
 import './cart-page.css';
+
+// INTENTIONAL ANTI-PATTERN: cyclic-dependency (see ground-truth.json)
+const ProductCard = lazy(async () => import('catalog/ProductCard'));
 
 /** Product suggested on the cart screen, declared locally as static data. */
 const SUGGESTED_PRODUCT = {
@@ -47,7 +49,9 @@ export function CartPage(): ReactElement {
       <Button variant="secondary">Seguir comprando</Button>
       <section className="cart-screen__suggestion">
         <h3>Tambien te puede interesar</h3>
-        <ProductCard product={SUGGESTED_PRODUCT} />
+        <Suspense fallback={<span>Cargando sugerencia...</span>}>
+          <ProductCard product={SUGGESTED_PRODUCT} />
+        </Suspense>
       </section>
     </section>
   );
