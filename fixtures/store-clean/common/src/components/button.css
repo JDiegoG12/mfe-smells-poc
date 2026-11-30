@@ -1,0 +1,17 @@
+.mfe-button {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--mfe-accent, #2f6f4f);
+  cursor: pointer;
+}
+
+.mfe-button--primary {
+  background: var(--mfe-accent, #2f6f4f);
+  color: #ffffff;
+}
+
+.mfe-button--secondary {
+  background: transparent;
+  color: var(--mfe-accent, #2f6f4f);
+}

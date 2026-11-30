@@ -1,0 +1,14 @@
+.cart-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.cart-mini__count {
+  background: var(--mfe-accent, #2f6f4f);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-variant-numeric: tabular-nums;
+}

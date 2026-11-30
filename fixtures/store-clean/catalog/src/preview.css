@@ -1,0 +1,29 @@
+:root {
+  --mfe-ink: #1f2933;
+  --mfe-muted: #6b7784;
+  --mfe-line: #dfe3e8;
+  --mfe-accent: #2f6f4f;
+  --mfe-surface: #ffffff;
+  --mfe-canvas: #f6f7f9;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--mfe-ink);
+  background: var(--mfe-canvas);
+}
+
+.mfe-preview {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+  padding: 2rem;
+}
+
+.mfe-panel {
+  background: var(--mfe-surface);
+  border: 1px solid var(--mfe-line);
+  border-radius: 8px;
+  padding: 1rem;
+}
