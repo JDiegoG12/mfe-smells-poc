@@ -59,12 +59,12 @@ importar su código**, lo lee como árbol sintáctico con [ts-morph](https://ts-
 
 ```mermaid
 flowchart LR
-  project["Proyecto de microfrontends<br/>(carpeta de la tienda)"]
-  read["Lectura estática<br/>module-federation.config.ts,<br/>package.json e imports de src/"]
-  graph["Grafo de dependencias<br/>nodos: microfrontends<br/>aristas: módulos importados"]
-  rules["Reglas<br/>cyclic-dependency<br/>hub-like-dependency<br/>no-versioning"]
-  reports["Reportes<br/>report.json, report.md,<br/>graph.mmd"]
-  project --> read --> graph --> rules --> reports
+  step_project["Proyecto de microfrontends<br/>(carpeta de la tienda)"]
+  step_read["Lectura estática<br/>module-federation.config.ts,<br/>package.json e imports de src/"]
+  step_graph["Grafo de dependencias<br/>nodos: microfrontends<br/>aristas: módulos importados"]
+  step_rules["Reglas<br/>cyclic-dependency<br/>hub-like-dependency<br/>no-versioning"]
+  step_reports["Reportes<br/>report.json, report.md,<br/>graph.mmd"]
+  step_project --> step_read --> step_graph --> step_rules --> step_reports
 ```
 
 1. **Descubre** los microfrontends: cada subcarpeta directa con un `module-federation.config.ts`.
