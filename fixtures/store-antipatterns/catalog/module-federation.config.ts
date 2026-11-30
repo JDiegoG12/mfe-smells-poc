@@ -1,0 +1,22 @@
+import { createModuleFederationConfig } from '@module-federation/rsbuild-plugin';
+
+export default createModuleFederationConfig({
+  name: 'catalog',
+  exposes: {
+    './ProductList': './src/components/product-list.tsx',
+    './ProductCard': './src/components/product-card.tsx',
+  },
+  remotes: {
+    common: 'common@http://localhost:3104/common/1.0.0/mf-manifest.json',
+    // INTENTIONAL ANTI-PATTERN: cyclic-dependency (see ground-truth.json)
+    cart: 'cart@http://localhost:3102/cart/mf-manifest.json',
+  },
+  // Remote types are hand written in src/remotes.d.ts, so the generated type
+  // archives are redundant; fetching them across remotes slows the dev servers
+  // down and fails outright when the remote graph has a cycle.
+  dts: false,
+  shared: {
+    react: { singleton: true, requiredVersion: '19.3.1' },
+    'react-dom': { singleton: true, requiredVersion: '19.3.1' },
+  },
+});

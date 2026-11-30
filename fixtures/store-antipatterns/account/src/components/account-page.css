@@ -1,0 +1,26 @@
+.account-screen {
+  display: grid;
+  gap: 1rem;
+}
+
+.account-screen h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.account-screen__field {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--mfe-line, #dfe3e8);
+  padding: 0.4rem 0;
+}
+
+.account-screen__label {
+  color: var(--mfe-muted, #6b7784);
+}
+
+.account-screen__fragment {
+  border-top: 1px solid var(--mfe-line, #dfe3e8);
+  padding-top: 1rem;
+}
