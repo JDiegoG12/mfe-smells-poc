@@ -1,0 +1,27 @@
+.cart-screen {
+  display: grid;
+  gap: 1rem;
+}
+
+.cart-screen h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cart-screen__line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--mfe-line, #dfe3e8);
+  padding: 0.5rem 0;
+}
+
+.cart-screen__empty {
+  color: var(--mfe-muted, #6b7784);
+}
+
+.cart-screen__suggestion {
+  border-top: 1px solid var(--mfe-line, #dfe3e8);
+  padding-top: 1rem;
+}

@@ -1,0 +1,17 @@
+{
+  "fixture": "store-antipatterns",
+  "antiPatterns": [
+    {
+      "type": "cyclic-dependency",
+      "microfrontends": ["cart", "catalog"]
+    },
+    {
+      "type": "hub-like-dependency",
+      "microfrontends": ["account"]
+    },
+    {
+      "type": "no-versioning",
+      "microfrontends": ["cart"]
+    }
+  ]
+}
