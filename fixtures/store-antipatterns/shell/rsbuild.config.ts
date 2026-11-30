@@ -16,10 +16,6 @@ export default defineConfig({
   },
   dev: {
     assetPrefix: ASSET_PREFIX,
-    // Compile everything when the server boots. On demand compilation makes the
-    // first visit to a screen slow enough to break the end to end tests, which
-    // start the ten dev servers of both stores at once.
-    lazyCompilation: false,
   },
   output: {
     assetPrefix: ASSET_PREFIX,

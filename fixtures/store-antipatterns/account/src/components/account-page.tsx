@@ -1,12 +1,15 @@
-// INTENTIONAL ANTI-PATTERN: hub-like-dependency (see ground-truth.json)
-import MiniCart from 'cart/MiniCart';
-import ProductCard from 'catalog/ProductCard';
 import Button from 'common/Button';
 import PriceTag from 'common/PriceTag';
+import { Suspense, lazy } from 'react';
 import type { ReactElement } from 'react';
 
 import { USER_PROFILE } from '../data/user';
 import './account-page.css';
+
+// INTENTIONAL ANTI-PATTERN: hub-like-dependency (see ground-truth.json)
+const MiniCart = lazy(async () => import('cart/MiniCart'));
+// INTENTIONAL ANTI-PATTERN: hub-like-dependency (see ground-truth.json)
+const ProductCard = lazy(async () => import('catalog/ProductCard'));
 
 /** Product suggested on the account screen, declared locally as static data. */
 const SUGGESTED_PRODUCT = {
@@ -44,9 +47,13 @@ export function AccountPage(): ReactElement {
       <Button variant="secondary">Editar perfil</Button>
       <section className="account-screen__fragment">
         <h3>Tu carrito</h3>
-        <MiniCart />
+        <Suspense fallback={<span>Cargando carrito...</span>}>
+          <MiniCart />
+        </Suspense>
         <h3>Recomendado para ti</h3>
-        <ProductCard product={SUGGESTED_PRODUCT} />
+        <Suspense fallback={<span>Cargando sugerencia...</span>}>
+          <ProductCard product={SUGGESTED_PRODUCT} />
+        </Suspense>
       </section>
     </section>
   );
