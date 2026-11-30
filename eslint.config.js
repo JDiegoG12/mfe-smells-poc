@@ -131,9 +131,18 @@ export default defineConfig([
         { allowExpressions: false, allowTypedFunctionExpressions: true },
       ],
       '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
-      'no-console': 'off',
+      'no-console': 'error',
       eqeqeq: ['error', 'always'],
       'prefer-const': 'error',
+    },
+  },
+
+  // The command line entry points and the evaluation script report to the
+  // terminal, which is their only output channel.
+  {
+    files: ['packages/analyzer/src/cli/**/*.ts', 'evaluation/src/**/*.ts'],
+    rules: {
+      'no-console': 'off',
     },
   },
 
