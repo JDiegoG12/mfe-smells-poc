@@ -151,7 +151,9 @@ export default defineConfig([
     files: ['fixtures/**/*.{ts,tsx}'],
     extends: [
       eslintReact.configs['recommended-typescript'],
-      reactHooks.configs['recommended-latest'],
+      // The top level presets of this plugin are still eslintrc shaped, so the
+      // flat variant is the one that works with a flat config.
+      reactHooks.configs.flat['recommended-latest'],
     ],
     languageOptions: {
       globals: globals.browser,
