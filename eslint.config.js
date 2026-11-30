@@ -166,7 +166,16 @@ export default defineConfig([
       '@typescript-eslint/naming-convention': [
         'error',
         { selector: 'default', format: ['camelCase'], leadingUnderscore: 'allow' },
+        // Booleans keep the intent prefix even inside the example stores.
+        {
+          selector: 'variable',
+          types: ['boolean'],
+          format: ['PascalCase'],
+          prefix: ['is', 'has', 'should'],
+        },
         { selector: 'variable', format: ['camelCase', 'PascalCase', 'UPPER_CASE'] },
+        // Components are declared as PascalCase functions.
+        { selector: 'function', format: ['camelCase', 'PascalCase'] },
         { selector: 'parameter', format: ['camelCase'], leadingUnderscore: 'allow' },
         { selector: 'typeLike', format: ['PascalCase'] },
         { selector: 'objectLiteralProperty', format: null },
