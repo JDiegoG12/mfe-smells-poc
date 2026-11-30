@@ -36,3 +36,6 @@ desktop.ini
 
 # Playwright artifacts
 test-results/
+
+# Local assistant configuration
+.claude/settings.local.json

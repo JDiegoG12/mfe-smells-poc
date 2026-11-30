@@ -4,3 +4,4 @@ coverage
 pnpm-lock.yaml
 mfe-smells-report
 docs/results
+.claude
