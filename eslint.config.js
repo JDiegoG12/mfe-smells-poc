@@ -76,7 +76,10 @@ const JSDOC_RULES = {
     },
   ],
   'jsdoc/require-description': ['error', { checkConstructors: false }],
-  'jsdoc/require-param': 'error',
+  // Destructured fields are not documented one by one: a props object is
+  // described by the TSDoc of its own interface, right next to each field.
+  'jsdoc/require-param': ['error', { checkDestructured: false }],
+  'jsdoc/check-param-names': ['error', { checkDestructured: false }],
   'jsdoc/require-param-description': 'error',
   'jsdoc/require-returns': 'error',
   'jsdoc/require-returns-description': 'error',
