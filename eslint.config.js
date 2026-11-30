@@ -53,20 +53,24 @@ const JSDOC_RULES = {
   'jsdoc/require-jsdoc': [
     'error',
     {
-      publicOnly: true,
+      // Internal declarations are documented too, not only the exported ones.
+      publicOnly: false,
       require: {
-        ArrowFunctionExpression: true,
         ClassDeclaration: true,
         ClassExpression: true,
         FunctionDeclaration: true,
-        FunctionExpression: true,
         MethodDefinition: true,
+        // Inline callbacks are not declarations, so they are exempt. A named
+        // arrow bound to a variable is a declaration and is required below.
+        ArrowFunctionExpression: false,
+        FunctionExpression: false,
       },
       contexts: [
         'TSInterfaceDeclaration',
         'TSTypeAliasDeclaration',
         'TSEnumDeclaration',
         'TSDeclareFunction',
+        'VariableDeclarator > ArrowFunctionExpression',
       ],
       enableFixer: false,
     },
