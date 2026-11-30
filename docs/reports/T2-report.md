@@ -253,3 +253,95 @@ aparece con la navegacion y con `cart/MiniCart`, que es un fragmento remoto comp
 - **El bloqueo de federacion con `import` estatico puede reaparecer.** Si en T3 o despues alguien
   convierte un `lazy(async () => import('...'))` de `store-antipatterns` en un `import` estatico,
   la tienda volvera a quedar en blanco sin ningun mensaje de error en consola.
+
+## Ajustes posteriores a la revisión
+
+La revisión de T2 pidió dos correcciones. Ambas quedaron hechas en la misma rama, en commits
+separados, y **`pnpm test:e2e` ya pasa para las dos tiendas**: era el único criterio de
+aceptación pendiente.
+
+### 1. Pruebas de navegador sobre las tiendas compiladas
+
+| Antes                                                  | Ahora                                                                                    |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Un `playwright.config.ts` con los 10 servidores de dev | Una configuración por tienda: `tests/e2e/playwright.clean.config.ts` y `...antipatterns` |
+| `rsbuild dev` con compilación diferida                 | `rsbuild build` de la tienda y luego `rsbuild preview` de sus 5 microfrontends           |
+| `tests/e2e/global-setup.ts` para calentar las tiendas  | Eliminado: con archivos estáticos el primer render tarda menos de un segundo             |
+| Tiempo de espera de 120 s por prueba y 2 reintentos    | 30 s por prueba y sin reintentos                                                         |
+
+- Scripts nuevos en la raíz: `test:e2e:clean` y `test:e2e:antipatterns`. Cada uno compila su
+  tienda con `pnpm --filter "./fixtures/<tienda>/**" --workspace-concurrency=1 build` (una
+  compilación a la vez) y luego ejecuta su configuración de Playwright. `test:e2e` los ejecuta en
+  secuencia con `&&`, que funciona igual en Windows.
+- Cada microfrontend tiene un script `preview` (`rsbuild preview`), igual en las dos tiendas.
+- `rsbuild preview` respeta `server.base`: los archivos se sirven bajo `/<nombre>/1.0.0/` y bajo
+  `/cart/` para el `cart` sin versión de `store-antipatterns`, y la raíz de cada shell responde 302
+  hacia `/shell/1.0.0/`, como con el servidor de desarrollo. Las dos configuraciones comparten
+  `tests/e2e/store-config.ts`, que calcula esas rutas y espera el `mf-manifest.json` de cada remoto.
+- La especificación ya no recorre las dos tiendas: usa el `baseURL` del proyecto, cuyo nombre es la
+  tienda.
+
+**Memoria.** Con 4,2 GB libres de 15,3 GB antes de empezar, la suite completa corrió sin
+problemas, tres veces. Cinco servidores estáticos a la vez consumen una fracción de lo que
+consumían diez servidores de desarrollo.
+
+### Dos problemas que la compilación sacó a la luz
+
+Con los servidores de desarrollo, `store-antipatterns` nunca había llegado a pasar sus pruebas, así
+que estos dos problemas estaban ocultos.
+
+1. **`store-antipatterns` compilada quedaba en blanco.** Todas las peticiones respondían 200, sin
+   errores en consola, pero `#root` quedaba vacío en 4 de 4 cargas. Es el mismo bloqueo del ciclo
+   descrito en "Desviaciones del contrato", ahora con la compilación de producción: la estrategia
+   de compartición por omisión de Module Federation 2.0, `version-first`, carga la entrada de
+   **todos** los remotos al arrancar para negociar las versiones de `react`, y con el ciclo
+   `catalog` <-> `cart` esa inicialización espera por sí misma. Se agregó
+   `shareStrategy: 'loaded-first'` (solo carga lo que se usa) a las 10 configuraciones de Module
+   Federation, en las dos tiendas, para que sigan difiriendo solo en los anti-patrones. Es un
+   valor literal, así que no afecta la sección 2.3 del contrato, y el analizador de T3 puede
+   ignorarlo. Comprobé que `pnpm dev:antipatterns` sigue funcionando con este cambio: la misma
+   suite pasa 4 de 4 contra los servidores de desarrollo.
+2. **Un localizador ambiguo en la prueba del carrito.** En `store-antipatterns`, `catalog` incrusta
+   `cart/MiniCart` (el ciclo intencional), así que en la pantalla del catálogo hay dos elementos
+   `mini-cart-count` y el modo estricto de Playwright fallaba. Las comprobaciones del mini carrito
+   ahora se acotan al encabezado (`getByRole('banner')`), que es donde lo monta el shell.
+
+### 2. Marcas de `no-versioning`
+
+Se agregó `// INTENTIONAL ANTI-PATTERN: no-versioning (see ground-truth.json)` en los cuatro
+puntos donde se introduce el anti-patrón:
+
+| Archivo                                                           | Línea marcada                | Otras marcas                                         |
+| ----------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------- |
+| `fixtures/store-antipatterns/cart/rsbuild.config.ts`              | `const BASE_PATH = '/cart';` | ninguna                                              |
+| `fixtures/store-antipatterns/shell/module-federation.config.ts`   | URL de `cart` sin versión    | ninguna                                              |
+| `fixtures/store-antipatterns/catalog/module-federation.config.ts` | URL de `cart` sin versión    | se mantiene `cyclic-dependency` sobre la misma línea |
+| `fixtures/store-antipatterns/account/module-federation.config.ts` | URL de `cart` sin versión    | se mantiene `hub-like-dependency` del bloque         |
+
+Como JSON no admite comentarios, `cart/package.json` no se puede marcar. El `README.md` de
+`store-antipatterns` explica ahora que la ausencia de `version` en ese archivo también es parte del
+anti-patrón.
+
+### Diferencias entre las tiendas
+
+Siguen siendo solo la identidad de cada tienda y los tres anti-patrones. `shareStrategy` y los
+scripts `preview` son idénticos en las dos; las cuatro marcas nuevas están solo en
+`store-antipatterns`.
+
+### Verificaciones
+
+```text
+pnpm format:check   All matched files use Prettier code style!
+pnpm lint           0 errores, 0 advertencias
+pnpm typecheck      raíz y los 10 microfrontends: Done
+pnpm test           No test files found, exiting with code 0
+pnpm test:e2e       [store-clean]        4 passed (15.0s)
+                    [store-antipatterns] 4 passed (14.9s)
+                    total con las dos compilaciones: 45 s
+```
+
+### Pendientes
+
+- La desviación del `React.lazy` sigue vigente y T3 debe reconocer `import()` dinámico.
+- `shareStrategy: 'loaded-first'` es necesario mientras `store-antipatterns` tenga su ciclo. Si
+  alguien lo quita, la tienda compilada vuelve a quedar en blanco sin ningún mensaje de error.
