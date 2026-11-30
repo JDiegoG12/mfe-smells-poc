@@ -406,19 +406,21 @@ tienda vuelve a quedar en blanco.
 
 ## Trabajo futuro
 
-Esta PoC responde a la pregunta de factibilidad. Lo que sigue, en el marco de la propuesta de
-proyecto de grado:
+Esta PoC demuestra que el enfoque es factible. Lo que sigue, alineado con los objetivos
+específicos de la propuesta de proyecto de grado:
 
-1. **Validar con proyectos reales.** Aplicar el analizador a repositorios abiertos de
-   microfrontends con Module Federation y comparar sus hallazgos con la opinión de
-   desarrolladores, en lugar de anti-patrones sintéticos.
-2. **Cubrir más anti-patrones del catálogo** de Silva, Rodrigues y Conte (2025), definiendo para
-   cada uno una regla estática o, si no es posible, una señal complementaria.
-3. **Calibrar el umbral del hub** con datos de proyectos reales en lugar de un valor provisional.
-4. **Ampliar lo que se puede leer:** configuraciones no literales (evaluación parcial segura),
-   otros empaquetadores (webpack, Vite) y otras formas de composición de microfrontends.
-5. **Integrarlo al flujo de trabajo de los equipos:** publicación del paquete y uso en
-   integración continua, aprovechando que el código de salida ya distingue hallazgos de errores.
+1. **Ampliar las reglas a más anti-patrones del catálogo (OE1).** Caracterizar los demás
+   anti-patrones de Silva, Rodrigues y Conte (2025) que se puedan detectar con análisis estático y
+   definir para cada uno su regla de detección y la información que requiere.
+2. **Construir el conjunto de referencia (OE3)** con proyectos sintéticos con anti-patrones
+   introducidos y con repositorios públicos de microfrontends con Module Federation, etiquetados con
+   los anti-patrones que contienen.
+3. **Evaluar sobre ese conjunto (OE4):** medir precisión, exhaustividad y tiempo de análisis, y
+   analizar las causas de cada falsa alarma y de cada omisión.
+4. **Calibrar el umbral del hub** con los datos del conjunto de referencia en lugar de un valor
+   provisional.
+5. **Ampliar lo que se puede leer (OE2):** configuraciones no literales (evaluación parcial
+   segura), otros empaquetadores (webpack, Vite) y otras formas de composición de microfrontends.
 
 ## Convenciones del proyecto
 
