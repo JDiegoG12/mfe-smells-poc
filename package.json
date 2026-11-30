@@ -18,7 +18,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r --if-present run typecheck",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --coverage",
     "test:e2e": "pnpm test:e2e:clean && pnpm test:e2e:antipatterns",
     "test:e2e:clean": "pnpm --filter \"./fixtures/store-clean/**\" --workspace-concurrency=1 build && playwright test -c tests/e2e/playwright.clean.config.ts",
     "test:e2e:antipatterns": "pnpm --filter \"./fixtures/store-antipatterns/**\" --workspace-concurrency=1 build && playwright test -c tests/e2e/playwright.antipatterns.config.ts",
