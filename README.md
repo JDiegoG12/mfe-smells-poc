@@ -285,7 +285,7 @@ flowchart LR
   class mfe_account,mfe_cart,mfe_catalog finding
 ```
 
-En `store-clean` el grafo es un árbol: `shell` hacia `catalog`, `cart` y `account`, y cada uno de
+En `store-clean` el grafo no tiene ciclos: `shell` hacia `catalog`, `cart` y `account`, y cada uno de
 ellos hacia `common` ([`graph.mmd`](docs/results/store-clean/graph.mmd)).
 
 ## Estructura del repositorio
