@@ -1,0 +1,24 @@
+{
+  "name": "@mfe-smells/analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static detection of micro frontend anti-patterns in Module Federation architectures",
+  "license": "MIT",
+  "bin": {
+    "mfe-smells": "./bin/mfe-smells.js"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "ts-morph": "28.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3"
+  }
+}
