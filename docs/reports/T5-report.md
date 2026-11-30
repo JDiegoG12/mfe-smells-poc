@@ -143,3 +143,64 @@ total: precision 1,00 (100,0 %), recall 1,00 (100,0 %)
   corregirlos en un cambio aparte.
 - **Los tiempos del README son de una máquina concreta.** Se publican con la descripción del equipo
   y el README advierte que varían.
+
+## Ajustes posteriores a la revisión
+
+La revisión del PR #5 se aprobó con ajustes. Se aplicaron en la rama `docs/t5-readme-release`, con
+un commit convencional por cambio.
+
+| Punto de la revisión                                                      | Commit                                                                                 |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 1. Datos reales de la propuesta de grado en "Contexto académico"          | `docs(repo): add the degree proposal to the academic context`                          |
+| 2. "Trabajo futuro" alineado con los objetivos específicos                | `docs(repo): align the future work with the degree proposal objectives`                |
+| 3. Ortografía del README de `store-clean`                                 | `docs(fixtures): fix the spanish spelling of the store-clean readme`                   |
+| 3. Ortografía e importaciones reales en el README de `store-antipatterns` | `docs(fixtures): fix the store-antipatterns readme spelling and show its lazy imports` |
+| 4. Esta sección                                                           | `docs(docs): record the post-review adjustments in the t5 report`                      |
+
+### 1. Contexto académico
+
+Se agregaron el docente (W. Libardo Pantoja Y.) y una subsección "Propuesta de proyecto de grado"
+con el título, la pregunta de investigación formulada con GQM, el objetivo general y los
+objetivos específicos OE1 a OE4, con el texto entregado por Juan Diego. Una tabla nueva, "Relación
+de esta PoC con la propuesta", indica que la PoC es una versión mínima de OE1 a OE4 (3 reglas, la
+herramienta `mfe-smells`, 2 proyectos sintéticos y la mini-evaluación) que demuestra la
+factibilidad. Con esto se cierra el pendiente "Revisar la relación con la propuesta de grado".
+
+### 2. Trabajo futuro
+
+Se eliminó la comparación con la opinión de desarrolladores. La lista quedó así: ampliar las
+reglas a más anti-patrones del catálogo (OE1), construir el conjunto de referencia con proyectos
+sintéticos y repositorios públicos etiquetados (OE3), medir precisión, exhaustividad, tiempo y
+causas de error sobre él (OE4), calibrar el umbral del hub y ampliar lo que se puede leer (OE2).
+También se quitó el punto "Integrarlo al flujo de trabajo de los equipos" (publicación del paquete
+y uso en CI), porque no corresponde a ninguno de los objetivos de la propuesta y la sección debía
+quedar alineada con ellos.
+
+### 3. README de las tiendas
+
+- Se corrigieron todas las tildes y la ortografía de `fixtures/store-clean/README.md` y
+  `fixtures/store-antipatterns/README.md` (por ejemplo "diseño", "según", "módulos", "versión",
+  "análisis").
+- En `store-antipatterns`, las tablas del ciclo y del hub muestran ahora las líneas reales del
+  código: `const MiniCart = lazy(async () => import('cart/MiniCart'));` y
+  `const ProductCard = lazy(async () => import('catalog/ProductCard'));`. Un párrafo explica por
+  qué se usan `React.lazy` e `import()` dinámico (enlazando el reporte de T2) y que para el
+  analizador la dependencia es la misma. En el hub se aclara que los `import` estáticos de
+  `common/Button` y `common/PriceTag` vienen de `store-clean` y se mantienen.
+- Con esto se cierra el pendiente "Los README de las tiendas no tienen tildes".
+
+### Verificaciones tras los ajustes
+
+```text
+pnpm format:check   All matched files use Prettier code style!
+pnpm lint           0 errores, 0 advertencias
+pnpm typecheck      packages/analyzer, evaluation y los 10 microfrontends: Done
+pnpm test           10 archivos, 111 pruebas; líneas 99,76 %, ramas 90,94 %
+Emojis              357 archivos, 0 líneas (mismo script de Node)
+Enlaces             los enlaces relativos de README.md y del README de store-antipatterns existen
+```
+
+### Integración y versión
+
+Tras el merge de este PR se crea la etiqueta `v0.1.0` sobre `main` y el _release_ en GitHub, con
+la confirmación de Juan Diego dada en la revisión.
