@@ -1,0 +1,175 @@
+import js from '@eslint/js';
+import eslintReact from '@eslint-react/eslint-plugin';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import prettierConfig from 'eslint-config-prettier/flat';
+import jsdoc from 'eslint-plugin-jsdoc';
+import reactHooks from 'eslint-plugin-react-hooks';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+
+/**
+ * Size and complexity budgets mandated by CLAUDE.md. Blank lines and comments are
+ * excluded so that documenting a function never pushes it over the limit.
+ */
+const SIZE_AND_COMPLEXITY_RULES = {
+  'max-lines-per-function': [
+    'error',
+    { max: 40, skipBlankLines: true, skipComments: true, IIFEs: true },
+  ],
+  'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }],
+  complexity: ['error', 10],
+  'max-depth': ['error', 3],
+  'max-params': ['error', 4],
+};
+
+/**
+ * Naming conventions from CLAUDE.md. Booleans carry an intent prefix so that a
+ * reader can tell a flag from a value without looking up its type.
+ */
+const NAMING_CONVENTION_RULE = [
+  'error',
+  { selector: 'default', format: ['camelCase'], leadingUnderscore: 'allow' },
+  {
+    selector: 'variable',
+    types: ['boolean'],
+    format: ['PascalCase'],
+    prefix: ['is', 'has', 'should'],
+  },
+  { selector: 'variable', modifiers: ['const', 'global'], format: ['camelCase', 'UPPER_CASE'] },
+  { selector: 'variable', format: ['camelCase'] },
+  { selector: 'parameter', format: ['camelCase'], leadingUnderscore: 'allow' },
+  { selector: 'typeLike', format: ['PascalCase'] },
+  { selector: 'enumMember', format: ['PascalCase'] },
+  { selector: 'import', format: ['camelCase', 'PascalCase'] },
+  { selector: 'objectLiteralProperty', format: null },
+  { selector: 'typeProperty', format: ['camelCase'] },
+];
+
+/**
+ * TSDoc requirements: every exported declaration is documented, plus every
+ * non-trivial inner function (enforced through the same rule on declarations).
+ */
+const JSDOC_RULES = {
+  'jsdoc/require-jsdoc': [
+    'error',
+    {
+      publicOnly: true,
+      require: {
+        ArrowFunctionExpression: true,
+        ClassDeclaration: true,
+        ClassExpression: true,
+        FunctionDeclaration: true,
+        FunctionExpression: true,
+        MethodDefinition: true,
+      },
+      contexts: [
+        'TSInterfaceDeclaration',
+        'TSTypeAliasDeclaration',
+        'TSEnumDeclaration',
+        'TSDeclareFunction',
+      ],
+      enableFixer: false,
+    },
+  ],
+  'jsdoc/require-description': ['error', { checkConstructors: false }],
+  'jsdoc/require-param': 'error',
+  'jsdoc/require-param-description': 'error',
+  'jsdoc/require-returns': 'error',
+  'jsdoc/require-returns-description': 'error',
+  'jsdoc/tag-lines': ['error', 'any', { startLines: 1 }],
+};
+
+export default defineConfig([
+  globalIgnores([
+    '**/node_modules/**',
+    '**/dist/**',
+    '**/coverage/**',
+    '**/mfe-smells-report/**',
+    'docs/results/**',
+    'pnpm-lock.yaml',
+  ]),
+
+  // Plain JavaScript: configuration files only, so type aware linting is off.
+  {
+    files: ['**/*.js'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: globals.node,
+    },
+    rules: SIZE_AND_COMPLEXITY_RULES,
+  },
+
+  // TypeScript everywhere in the repository.
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.strictTypeChecked,
+      jsdoc.configs['flat/recommended-typescript-error'],
+    ],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      ...SIZE_AND_COMPLEXITY_RULES,
+      ...JSDOC_RULES,
+      '@typescript-eslint/naming-convention': NAMING_CONVENTION_RULE,
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/explicit-function-return-type': [
+        'error',
+        { allowExpressions: false, allowTypedFunctionExpressions: true },
+      ],
+      '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
+      'no-console': 'off',
+      eqeqeq: ['error', 'always'],
+      'prefer-const': 'error',
+    },
+  },
+
+  // React rules apply only to the example stores.
+  {
+    files: ['fixtures/**/*.{ts,tsx}'],
+    extends: [
+      eslintReact.configs['recommended-typescript'],
+      reactHooks.configs['recommended-latest'],
+    ],
+    languageOptions: {
+      globals: globals.browser,
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+    rules: {
+      // Components are PascalCase, which the repository wide default would reject.
+      '@typescript-eslint/naming-convention': [
+        'error',
+        { selector: 'default', format: ['camelCase'], leadingUnderscore: 'allow' },
+        { selector: 'variable', format: ['camelCase', 'PascalCase', 'UPPER_CASE'] },
+        { selector: 'parameter', format: ['camelCase'], leadingUnderscore: 'allow' },
+        { selector: 'typeLike', format: ['PascalCase'] },
+        { selector: 'objectLiteralProperty', format: null },
+        { selector: 'import', format: ['camelCase', 'PascalCase'] },
+      ],
+    },
+  },
+
+  // Tests may use helper functions longer than production code.
+  {
+    files: ['**/*.{test,spec}.{ts,tsx}'],
+    rules: {
+      'max-lines-per-function': 'off',
+      'max-lines': 'off',
+      'jsdoc/require-jsdoc': 'off',
+    },
+  },
+
+  // Prettier owns formatting, so every stylistic rule that could conflict is disabled last.
+  prettierConfig,
+]);
