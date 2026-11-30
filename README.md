@@ -26,14 +26,47 @@ Incluye la herramienta `mfe-smells`, dos tiendas de ejemplo y una mini-evaluaci�
 | Curso       | Arquitectura de Microservicios               |
 | Universidad | Universidad del Cauca                        |
 | Autor       | Juan Diego Gómez Garcés                      |
+| Docente     | W. Libardo Pantoja Y.                        |
 | Tipo        | Prueba de concepto académica (versión 0.1.0) |
 
-Esta prueba de concepto sirve como estudio de factibilidad para la propuesta de proyecto de grado
-del autor, centrada en la detección automática de anti-patrones en arquitecturas de
-microfrontends. Su pregunta es acotada: **¿es factible detectar de forma automática, solo con
-análisis estático, anti-patrones estructurales entre microfrontends que usan Module Federation?**
-El resultado de esta PoC respalda la viabilidad técnica de esa propuesta; la sección
-[Trabajo futuro](#trabajo-futuro) indica lo que queda para el proyecto de grado.
+### Propuesta de proyecto de grado
+
+Esta prueba de concepto se relaciona con la propuesta de proyecto de grado del autor:
+
+- **Título:** "Detección automática de anti-patrones estructurales en arquitecturas de
+  microfrontends basadas en Module Federation mediante análisis estático".
+- **Pregunta de investigación**, formulada con el método GQM: "¿En qué medida un enfoque de
+  análisis estático permite detectar automáticamente anti-patrones estructurales en arquitecturas
+  de microfrontends basadas en Module Federation, en términos de precisión, exhaustividad y costo
+  de análisis?"
+- **Objetivo general:** "Desarrollar y evaluar un enfoque de análisis estático para la detección
+  automática de anti-patrones estructurales en arquitecturas de microfrontends basadas en Module
+  Federation."
+- **Objetivos específicos:**
+  - **OE1.** Caracterizar los anti-patrones de microfrontends susceptibles de detección mediante
+    análisis estático, a partir de la literatura y del catálogo de Silva et al. (2025), definiendo
+    para cada uno una regla de detección y la información que requiere.
+  - **OE2.** Diseñar e implementar una herramienta prototipo que extraiga la estructura de un
+    proyecto de microfrontends a partir de su código y de la configuración de Module Federation, y
+    que aplique las reglas de detección definidas.
+  - **OE3.** Construir un conjunto de referencia de proyectos de microfrontends, sintéticos con
+    anti-patrones introducidos y repositorios públicos, etiquetado con los anti-patrones que
+    contiene.
+  - **OE4.** Evaluar la herramienta frente al conjunto de referencia en términos de precisión,
+    exhaustividad y tiempo de análisis, y analizar las causas de sus errores de detección.
+
+### Relación de esta PoC con la propuesta
+
+Esta PoC es una **versión mínima de OE1 a OE4** que demuestra la factibilidad del enfoque:
+
+| Objetivo | Qué cubre esta PoC                                                                                     |
+| -------- | ------------------------------------------------------------------------------------------------------ |
+| OE1      | 3 anti-patrones del catálogo, cada uno con su regla estática y la información que necesita             |
+| OE2      | La herramienta `mfe-smells`, que lee el código y la configuración de Module Federation sin ejecutarlos |
+| OE3      | 2 proyectos sintéticos (`store-clean` y `store-antipatterns`), etiquetados con `ground-truth.json`     |
+| OE4      | La mini-evaluación: precisión, exhaustividad y tiempo de análisis sobre esos 2 proyectos               |
+
+La sección [Trabajo futuro](#trabajo-futuro) indica lo que queda para el proyecto de grado.
 
 La especificación técnica completa, que es la fuente de verdad del proyecto, está en
 [`docs/contract.md`](docs/contract.md).
