@@ -199,3 +199,134 @@ Lint, typecheck and test in 24s
   hay que extender `tsconfig.base.json` en cada uno, o el linteo con información de tipos fallará.
 - **Sin protección de rama en `main`.** El contrato no la pide, pero a partir de T2 todo pasa por
   PR; si Juan Diego quiere, se puede habilitar una regla que exija el check de CI antes del merge.
+
+## Ajustes posteriores a la revisión
+
+Revisión de T1 aprobada con ajustes. Se aplicaron en la rama `chore/t1-review-fixes`, con un
+commit convencional por punto.
+
+| Punto de la revisión                                  | Commit                                                                                |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 1. TSDoc también en funciones internas                | `build(repo): require tsdoc on internal functions and named arrows`                   |
+| 2. `no-console` como error, con excepciones acotadas  | `build(repo): forbid console outside the cli and the evaluation script`               |
+| 3. `pnpm format:check` en la CI, antes de `lint`      | `ci(ci): check formatting before linting`                                             |
+| 4. Quitar `minimumReleaseAgeExclude` y repinear jsdoc | `build(repo): pin eslint-plugin-jsdoc to a version that meets the release age policy` |
+| 5. Conservar el prefijo de booleanos en `fixtures/`   | `build(repo): keep the boolean prefix rule inside the fixtures block`                 |
+| Hallazgo adicional: preset de react-hooks inservible  | `fix(repo): use the flat react-hooks preset in the fixtures block`                    |
+
+### 1. TSDoc en funciones internas
+
+`jsdoc/require-jsdoc` pasó a `publicOnly: false`, de modo que la documentación ya no se exige solo
+en lo exportado. Quedan obligatorias `FunctionDeclaration`, `MethodDefinition`, `ClassDeclaration`
+y `ClassExpression`. Las funciones flecha se exigen únicamente a través del contexto
+`VariableDeclarator > ArrowFunctionExpression`, es decir cuando se asignan a una variable, y por
+eso `ArrowFunctionExpression` queda en `false` en `require`. `FunctionExpression` también se puso
+en `false`, por el mismo motivo que las flechas: una expresión de función en línea es un callback,
+no una declaración, y exigirle TSDoc llenaría el código de comentarios de ruido.
+
+Comprobado con un archivo de prueba temporal: se marcaron la función interna y la flecha con
+nombre, y no se marcó el callback en línea ni el export ya documentado.
+
+```text
+11:1   error  Missing JSDoc comment  jsdoc/require-jsdoc   (function interna)
+15:20  error  Missing JSDoc comment  jsdoc/require-jsdoc   (flecha asignada a variable)
+```
+
+### 2. `no-console`
+
+`no-console` quedó en `error` para todo el repositorio. La única excepción es un bloque posterior
+acotado a `packages/analyzer/src/cli/**/*.ts` y `evaluation/src/**/*.ts`, cuyo canal de salida es
+la terminal. Comprobado con archivos de prueba temporales en las dos rutas: el archivo bajo
+`src/cli/` no reporta `no-console` y uno bajo `src/core/` sí lo reporta.
+
+### 3. `pnpm format:check` en la CI
+
+El workflow ejecuta ahora `Install dependencies`, `Check formatting`, `Lint`, `Typecheck` y
+`Test`, en ese orden.
+
+### 4. Por qué existía `minimumReleaseAgeExclude`
+
+El bloque no lo escribí yo: lo agregó **pnpm** a `pnpm-workspace.yaml` durante el `pnpm install`
+de T1. pnpm 12 aplica por omisión una política de cadena de suministro llamada `minimumReleaseAge`,
+que rechaza cualquier paquete publicado dentro de las últimas 24 horas. `eslint-plugin-jsdoc@65.6.1`
+se había publicado el mismo día (2026-11-29T07:19:54Z), así que cayó dentro del corte y pnpm
+registró la exclusión por su cuenta para poder continuar. El error se mantuvo porque hice commit
+de `pnpm-workspace.yaml` sin volver a leerlo después de la instalación, y el archivo ya había sido
+modificado por la herramienta.
+
+El efecto práctico de ese bloque era desactivar la política justo para el paquete que la política
+había marcado, que es lo contrario de lo que la política busca. Al eliminarlo, el corte volvió a
+hacerse visible:
+
+```text
+1 lockfile entries failed verification:
+  eslint-plugin-jsdoc@65.6.1 was published at 2026-11-29T07:19:54.000Z,
+within the minimumReleaseAge cutoff (2026-11-29T00:15:44.534Z)
+```
+
+El corte informado (24 horas exactas) confirma el valor por omisión. La versión estable más
+reciente que lo cumple es **65.6.0**, publicada el 2026-11-28T07:44:27Z, y es la que quedó fijada.
+Hubo que reconstruir el lockfile (`pnpm clean --lockfile` seguido de `pnpm install`), porque el
+anterior seguía conteniendo la entrada rechazada. Tras la reinstalación, `pnpm-workspace.yaml`
+quedó con solo la clave `packages` y pnpm no volvió a agregar ninguna exclusión.
+
+Regla para las tareas siguientes: cuando se fije una dependencia, hay que elegir una versión con
+más de 24 horas de publicada, y revisar `git diff pnpm-workspace.yaml` después de cada
+instalación.
+
+### 5. Prefijo de booleanos en `fixtures/`
+
+El bloque de `fixtures/` recuperó el selector de booleanos
+(`types: ['boolean']`, `prefix: ['is', 'has', 'should']`). Comprobado: `const loading = true;`
+se reporta y `const isVisible = isOpen;` pasa.
+
+### Hallazgo adicional: el bloque de `fixtures/` no cargaba
+
+Al probar los puntos 2 y 5 con archivos temporales bajo `fixtures/`, ESLint abortaba antes de
+lintear:
+
+```text
+A config object has a "plugins" key defined as an array of strings.
+```
+
+La causa es que los presets de primer nivel de `eslint-plugin-react-hooks` 7.1.1
+(`configs.recommended` y `configs['recommended-latest']`) siguen con la forma de eslintrc, y la
+forma plana vive en `configs.flat['recommended-latest']`. El bloque de React de T1 usaba el
+preset equivocado, así que **cualquier** archivo bajo `fixtures/` habría hecho fallar `pnpm lint`
+en T2. En T1 no se detectó porque todavía no existe ningún archivo en esa carpeta y el bloque
+nunca se activó. Corregido en `fix(repo): use the flat react-hooks preset in the fixtures block`.
+
+En la misma prueba apareció un segundo problema del mismo bloque: una declaración
+`export function ProbePanel()` se rechazaba porque el selector `default` obliga a camelCase y no
+había selector `function`. Como `CLAUDE.md` exige PascalCase para los componentes de React, se
+agregó `{ selector: 'function', format: ['camelCase', 'PascalCase'] }`. Ambos arreglos se
+verificaron con un componente `.tsx` de prueba que quedó sin hallazgos, y todos los archivos de
+prueba se eliminaron: no quedan en el historial.
+
+### Verificaciones tras los ajustes
+
+```text
+$ pnpm format:check
+Checking formatting...
+All matched files use Prettier code style!
+
+$ pnpm lint
+(sin salida: 0 errores, 0 advertencias)
+
+$ pnpm typecheck
+Scope: 0 of 1 workspace projects
+(sin errores)
+
+$ pnpm test
+No test files found, exiting with code 0
+```
+
+Árbol de trabajo limpio. Nota: como `fixtures/` y `packages/` siguen vacíos, los bloques de
+ESLint que los cubren solo están verificados con los archivos de prueba temporales descritos
+arriba; T2 y T3 son la primera ejecución real.
+
+### Riesgo cerrado
+
+El punto "Sin protección de rama en `main`" de la sección anterior deja de estar pendiente: tras
+el merge de este PR se configura la protección de `main` para exigir que el check de CI pase antes
+de hacer merge, sin exigir revisiones aprobadas.
