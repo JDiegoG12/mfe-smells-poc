@@ -127,9 +127,42 @@ intactos.
 - **Incidentes de la verificación, no del script.** Un primer lanzamiento con
   `powershell -Command "pnpm start:clean *> archivo"` recibió un `Ctrl+C` espurio al terminar la
   compilación. No se aisló la causa exacta; es la única diferencia con los lanzamientos que
-  funcionaron, por lo que se atribuye a esa redirección `*>` de PowerShell 5.1. Sin ella, en una consola normal de PowerShell, el comando funciona, como se vio arriba.
+  funcionaron, por lo que se atribuye a esa redirección `*>` de PowerShell 5.1. Sin ella, en una
+  consola normal de PowerShell, el comando funciona, como se vio arriba.
   Además, detener las tareas en segundo plano del asistente solo mataba el proceso envoltorio y
   dejaba huérfanos los servidores. Eso no es un `Ctrl+C`: se limpiaron con `taskkill /T` y la
   prueba de detención se hizo con `Ctrl+C` real.
 - **Versión y _release_.** No se cambió la versión ni se creó etiqueta; queda a decisión de Juan
   Diego.
+
+## Ajustes posteriores a la revisión
+
+Juan Diego aprobó el PR #6 con estos ajustes, cada uno en su propio commit:
+
+1. **Memoria basada solo en lo observado** (`docs(repo): base the memory comparison on measured
+data only`). En la tabla que compara `start:*` con `dev:*` del README, la fila "Memoria" dice
+   ahora "unos 280 MB con las dos tiendas encendidas (medido en T6)" para `start:*`, y para `dev:*`
+   "mayor: compila en memoria; en T2, diez servidores de desarrollo agotaron la memoria del equipo"
+   (episodio registrado en `docs/reports/T2-report.md`). Ya no se afirman cifras sin medir, lo que
+   resuelve el pendiente "Memoria de `dev:*` no medida".
+2. **Nota "Si un puerto quedó ocupado"** (`docs(repo): explain how to free a port left in use` y
+   `docs(repo): limit the port note to the observed failure`). Va justo después de la explicación
+   de `Ctrl+C` e incluye `Get-NetTCPConnection -LocalPort <puerto> -State Listen` para ver el
+   proceso y `Stop-Process -Id <PID>` para detenerlo. El primer borrador ponía como ejemplos
+   cerrar la ventana de la terminal o la terminal integrada de un editor, casos que no se
+   comprobaron; el segundo commit deja solo el caso observado en T6: terminar únicamente el
+   proceso padre deja los servidores encendidos y con sus puertos.
+3. **Contrato, sección 5** (`docs(docs): list the build and start scripts in the contract`). La
+   tabla de comandos de la raíz incluye `build:clean` / `build:antipatterns` y `start:clean` /
+   `start:antipatterns`, lo que resuelve el pendiente "Tabla de comandos del contrato".
+
+Verificaciones después de los ajustes: `pnpm format:check`, `pnpm lint`, `pnpm typecheck` y
+`pnpm test` (ver abajo).
+
+```text
+pnpm format:check   All matched files use Prettier code style!
+pnpm lint           código de salida 0, sin errores ni advertencias
+pnpm typecheck      código de salida 0
+pnpm test           Test Files 10 passed (10), Tests 111 passed (111)
+                    Statements 99.78 %, Branches 90.94 %, Lines 99.76 %
+```
