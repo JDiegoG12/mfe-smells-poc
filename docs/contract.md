@@ -249,13 +249,15 @@ Las rutas de `evidence` son relativas a `analyzedPath` y usan `/` como separador
 
 ## 5. Comandos de la raíz
 
-| Comando                                    | Qué hace                                       |
-| ------------------------------------------ | ---------------------------------------------- |
-| `pnpm install`                             | Instala todo el workspace                      |
-| `pnpm lint`                                | ESLint en todo el repositorio                  |
-| `pnpm typecheck`                           | `tsc --noEmit` en todos los paquetes           |
-| `pnpm test`                                | Pruebas unitarias (Vitest)                     |
-| `pnpm analyze <ruta>`                      | Ejecuta el analizador                          |
-| `pnpm evaluate`                            | Ejecuta la mini-evaluación                     |
-| `pnpm dev:clean` / `pnpm dev:antipatterns` | Levanta los 5 microfrontends de cada tienda    |
-| `pnpm test:e2e`                            | Playwright: comprueba que ambas tiendas cargan |
+| Comando                                        | Qué hace                                                                   |
+| ---------------------------------------------- | -------------------------------------------------------------------------- |
+| `pnpm install`                                 | Instala todo el workspace                                                  |
+| `pnpm lint`                                    | ESLint en todo el repositorio                                              |
+| `pnpm typecheck`                               | `tsc --noEmit` en todos los paquetes                                       |
+| `pnpm test`                                    | Pruebas unitarias (Vitest)                                                 |
+| `pnpm analyze <ruta>`                          | Ejecuta el analizador                                                      |
+| `pnpm evaluate`                                | Ejecuta la mini-evaluación                                                 |
+| `pnpm dev:clean` / `pnpm dev:antipatterns`     | Levanta los 5 microfrontends de cada tienda                                |
+| `pnpm build:clean` / `pnpm build:antipatterns` | Compila los 5 microfrontends de cada tienda                                |
+| `pnpm start:clean` / `pnpm start:antipatterns` | Compila cada tienda y sirve sus 5 microfrontends compilados hasta `Ctrl+C` |
+| `pnpm test:e2e`                                | Playwright: comprueba que ambas tiendas cargan                             |
