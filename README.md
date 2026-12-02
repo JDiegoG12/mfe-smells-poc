@@ -221,6 +221,19 @@ versión en la ruta porque es uno de sus anti-patrones (`no-versioning`).
 quedan libres sus puertos. Si usas `cmd` en lugar de PowerShell, Windows pregunta
 "¿Desea terminar el trabajo por lotes (S/N)?": responde `S`; los servidores ya se detuvieron.
 
+**Si un puerto quedó ocupado.** `Ctrl+C` cierra los 5 servidores juntos. Si se detienen de otra
+forma, por ejemplo al cerrar la ventana de la terminal, al matar solo el proceso de `pnpm` desde el
+Administrador de tareas o al apagar la terminal integrada de un editor, algún servidor puede quedar
+encendido sin terminal y conservar su puerto. El siguiente `start:*` falla entonces porque el
+puerto está en uso. Para encontrar el proceso que lo ocupa y detenerlo, en PowerShell:
+
+```powershell
+Get-NetTCPConnection -LocalPort 3100 -State Listen | Select-Object LocalPort, OwningProcess
+Stop-Process -Id <PID>   # el número de la columna OwningProcess
+```
+
+Cambia `3100` por el puerto que corresponda (3000 a 3004 o 3100 a 3104).
+
 Como usan puertos distintos, puedes levantar las dos tiendas a la vez, cada una en su propia
 terminal, para mostrarlas lado a lado.
 
