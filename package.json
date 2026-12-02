@@ -28,6 +28,8 @@
     "evaluate": "node evaluation/src/main.ts",
     "dev:clean": "concurrently -k -n shell,catalog,cart,account,common -c blue,green,yellow,magenta,cyan \"pnpm --filter @store-clean/shell dev\" \"pnpm --filter @store-clean/catalog dev\" \"pnpm --filter @store-clean/cart dev\" \"pnpm --filter @store-clean/account dev\" \"pnpm --filter @store-clean/common dev\"",
     "dev:antipatterns": "concurrently -k -n shell,catalog,cart,account,common -c blue,green,yellow,magenta,cyan \"pnpm --filter @store-antipatterns/shell dev\" \"pnpm --filter @store-antipatterns/catalog dev\" \"pnpm --filter @store-antipatterns/cart dev\" \"pnpm --filter @store-antipatterns/account dev\" \"pnpm --filter @store-antipatterns/common dev\"",
+    "start:clean": "pnpm build:clean && concurrently -k -n shell,catalog,cart,account,common -c blue,green,yellow,magenta,cyan \"pnpm --filter @store-clean/shell preview\" \"pnpm --filter @store-clean/catalog preview\" \"pnpm --filter @store-clean/cart preview\" \"pnpm --filter @store-clean/account preview\" \"pnpm --filter @store-clean/common preview\"",
+    "start:antipatterns": "pnpm build:antipatterns && concurrently -k -n shell,catalog,cart,account,common -c blue,green,yellow,magenta,cyan \"pnpm --filter @store-antipatterns/shell preview\" \"pnpm --filter @store-antipatterns/catalog preview\" \"pnpm --filter @store-antipatterns/cart preview\" \"pnpm --filter @store-antipatterns/account preview\" \"pnpm --filter @store-antipatterns/common preview\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"
