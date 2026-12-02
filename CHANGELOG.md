@@ -10,6 +10,15 @@ usa [Versionado Semántico](https://semver.org/lang/es/). Las entradas se genera
 
 ## [Sin publicar]
 
+### Agregado
+
+- Scripts `start:clean` y `start:antipatterns`, que compilan una tienda y sirven sus 5
+  microfrontends ya compilados hasta que se detienen con `Ctrl+C`; pensados para demostraciones
+  en vivo.
+- Scripts `build:clean` y `build:antipatterns`, que compilan una tienda y ahora reutilizan
+  `test:e2e:clean`, `test:e2e:antipatterns` y los nuevos `start:*`.
+- Especificación de la tarea T6 y su reporte.
+
 ## [0.1.0] - 2026-11-30
 
 Primera versión de la prueba de concepto: analizador, tiendas de ejemplo, evaluación y
