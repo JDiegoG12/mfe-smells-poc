@@ -198,6 +198,43 @@ cada microfrontend están en [`docs/contract.md`](docs/contract.md#25-puertos) y
 cada tienda ([`store-clean`](fixtures/store-clean/README.md),
 [`store-antipatterns`](fixtures/store-antipatterns/README.md)).
 
+### Levantar las tiendas compiladas (recomendado para demostraciones)
+
+Cada comando compila los 5 microfrontends de una tienda y luego los sirve ya compilados, todos a la
+vez, con la salida de cada uno identificada por su nombre y su color. Queda encendido hasta que lo
+detengas.
+
+```powershell
+pnpm start:clean          # store-clean:        http://localhost:3000
+pnpm start:antipatterns   # store-antipatterns: http://localhost:3100
+```
+
+| Tienda               | URL                     | Microfrontends (puertos) | Rutas de los microfrontends                   |
+| -------------------- | ----------------------- | ------------------------ | --------------------------------------------- |
+| `store-clean`        | <http://localhost:3000> | 3000 a 3004              | `/<nombre>/1.0.0/`                            |
+| `store-antipatterns` | <http://localhost:3100> | 3100 a 3104              | `/<nombre>/1.0.0/`, salvo `cart`, en `/cart/` |
+
+La raíz de cada tienda redirige a `/shell/1.0.0/`. En `store-antipatterns`, `cart` se sirve sin
+versión en la ruta porque es uno de sus anti-patrones (`no-versioning`).
+
+**Para detener una tienda**, pulsa `Ctrl+C` en su terminal: se cierran los 5 servidores juntos y
+quedan libres sus puertos. Si usas `cmd` en lugar de PowerShell, Windows pregunta
+"¿Desea terminar el trabajo por lotes (S/N)?": responde `S`; los servidores ya se detuvieron.
+
+Como usan puertos distintos, puedes levantar las dos tiendas a la vez, cada una en su propia
+terminal, para mostrarlas lado a lado.
+
+En qué se diferencian de `pnpm dev:clean` y `pnpm dev:antipatterns`:
+
+| Aspecto               | `start:clean` / `start:antipatterns`              | `dev:clean` / `dev:antipatterns`                             |
+| --------------------- | ------------------------------------------------- | ------------------------------------------------------------ |
+| Compilación           | Previa: compila la tienda antes de servirla       | Bajo demanda: cada servidor compila mientras arranca         |
+| Carga en el navegador | Inmediata: sirve archivos estáticos ya compilados | Más lenta la primera vez, mientras los servidores compilan   |
+| Memoria               | Menor: 5 servidores de archivos estáticos         | Mayor: 5 servidores de desarrollo con compilación en memoria |
+| Cambios en el código  | Requieren detener y volver a ejecutar el comando  | Se recargan solos; útil para desarrollar las tiendas         |
+
+Para una demostración en vivo conviene `start:*`; para modificar las tiendas, `dev:*`.
+
 Para comprobar que ambas tiendas cargan, compiladas, en un navegador real:
 
 ```powershell
@@ -336,7 +373,7 @@ mfe-smells-poc/
 ├── tests/e2e/                  pruebas de navegador con Playwright
 ├── docs/
 │   ├── contract.md             especificación técnica (fuente de verdad)
-│   ├── tasks/                  especificación de cada tarea (T1 a T5)
+│   ├── tasks/                  especificación de cada tarea (T1 a T6)
 │   ├── reports/                reporte de cada tarea
 │   └── results/                resultados de la evaluación
 ├── .github/                    integración continua y plantilla de pull request
@@ -437,7 +474,8 @@ específicos de la propuesta de proyecto de grado:
   `main` con la plantilla del repositorio y un reporte en `docs/reports/`. `main` está protegida:
   el merge exige que la integración continua (formato, lint, tipos y pruebas) pase.
 - **Comandos de la raíz:** `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`,
-  `pnpm analyze`, `pnpm evaluate`, `pnpm dev:clean`, `pnpm dev:antipatterns`, `pnpm format` y
+  `pnpm analyze`, `pnpm evaluate`, `pnpm dev:clean`, `pnpm dev:antipatterns`, `pnpm start:clean`,
+  `pnpm start:antipatterns`, `pnpm build:clean`, `pnpm build:antipatterns`, `pnpm format` y
   `pnpm format:check`.
 
 Las reglas completas están en [`CLAUDE.md`](CLAUDE.md) y el historial de cambios en
