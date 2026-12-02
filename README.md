@@ -226,12 +226,12 @@ terminal, para mostrarlas lado a lado.
 
 En qué se diferencian de `pnpm dev:clean` y `pnpm dev:antipatterns`:
 
-| Aspecto               | `start:clean` / `start:antipatterns`              | `dev:clean` / `dev:antipatterns`                             |
-| --------------------- | ------------------------------------------------- | ------------------------------------------------------------ |
-| Compilación           | Previa: compila la tienda antes de servirla       | Bajo demanda: cada servidor compila mientras arranca         |
-| Carga en el navegador | Inmediata: sirve archivos estáticos ya compilados | Más lenta la primera vez, mientras los servidores compilan   |
-| Memoria               | Menor: 5 servidores de archivos estáticos         | Mayor: 5 servidores de desarrollo con compilación en memoria |
-| Cambios en el código  | Requieren detener y volver a ejecutar el comando  | Se recargan solos; útil para desarrollar las tiendas         |
+| Aspecto               | `start:clean` / `start:antipatterns`                      | `dev:clean` / `dev:antipatterns`                                                               |
+| --------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Compilación           | Previa: compila la tienda antes de servirla               | Bajo demanda: cada servidor compila mientras arranca                                           |
+| Carga en el navegador | Inmediata: sirve archivos estáticos ya compilados         | Más lenta la primera vez, mientras los servidores compilan                                     |
+| Memoria               | Unos 280 MB con las dos tiendas encendidas (medido en T6) | Mayor: compila en memoria; en T2, diez servidores de desarrollo agotaron la memoria del equipo |
+| Cambios en el código  | Requieren detener y volver a ejecutar el comando          | Se recargan solos; útil para desarrollar las tiendas                                           |
 
 Para una demostración en vivo conviene `start:*`; para modificar las tiendas, `dev:*`.
 
