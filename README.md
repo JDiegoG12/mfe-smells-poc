@@ -221,11 +221,12 @@ versión en la ruta porque es uno de sus anti-patrones (`no-versioning`).
 quedan libres sus puertos. Si usas `cmd` en lugar de PowerShell, Windows pregunta
 "¿Desea terminar el trabajo por lotes (S/N)?": responde `S`; los servidores ya se detuvieron.
 
-**Si un puerto quedó ocupado.** `Ctrl+C` cierra los 5 servidores juntos. Si se detienen de otra
-forma, por ejemplo al cerrar la ventana de la terminal, al matar solo el proceso de `pnpm` desde el
-Administrador de tareas o al apagar la terminal integrada de un editor, algún servidor puede quedar
-encendido sin terminal y conservar su puerto. El siguiente `start:*` falla entonces porque el
-puerto está en uso. Para encontrar el proceso que lo ocupa y detenerlo, en PowerShell:
+**Si un puerto quedó ocupado.** `Ctrl+C` cierra los 5 servidores juntos. Si el comando se
+detiene de otra forma, por ejemplo terminando solo el proceso padre (`pnpm`) desde el Administrador
+de tareas o desde otra herramienta, los servidores no reciben la orden de cerrarse: quedan
+encendidos sin terminal y conservan sus puertos (así ocurrió durante la verificación de T6). El
+siguiente `start:*` falla entonces porque el puerto está en uso. Para encontrar el proceso que lo
+ocupa y detenerlo, en PowerShell:
 
 ```powershell
 Get-NetTCPConnection -LocalPort 3100 -State Listen | Select-Object LocalPort, OwningProcess
