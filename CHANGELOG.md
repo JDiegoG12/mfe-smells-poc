@@ -10,14 +10,27 @@ usa [Versionado Semántico](https://semver.org/lang/es/). Las entradas se genera
 
 ## [Sin publicar]
 
+## [0.2.0] - 2026-12-01
+
+Comandos para levantar las tiendas compiladas, pensados para demostraciones en vivo. El analizador
+no cambia: sigue en la versión 0.1.0.
+
 ### Agregado
 
 - Scripts `start:clean` y `start:antipatterns`, que compilan una tienda y sirven sus 5
   microfrontends ya compilados hasta que se detienen con `Ctrl+C`; pensados para demostraciones
-  en vivo.
+  en vivo (f12455d).
 - Scripts `build:clean` y `build:antipatterns`, que compilan una tienda y ahora reutilizan
-  `test:e2e:clean`, `test:e2e:antipatterns` y los nuevos `start:*`.
-- Especificación de la tarea T6 y su reporte.
+  `test:e2e:clean`, `test:e2e:antipatterns` y los nuevos `start:*` (74bb7c1).
+- Sección del README "Levantar las tiendas compiladas (recomendado para demostraciones)" (3303bf0),
+  con una nota para liberar un puerto que quedó ocupado (22bc381, ef2c248).
+- Especificación de la tarea T6 (628a440) y su reporte (6c9049c, 2da830d).
+
+### Cambiado
+
+- La comparación de memoria entre `start:*` y `dev:*` del README se basa solo en lo medido
+  (83080d7).
+- La tabla de comandos de la raíz del contrato incluye `build:*` y `start:*` (38106fb).
 
 ## [0.1.0] - 2026-11-30
 
@@ -90,5 +103,6 @@ documentación.
   tienda compilada con el ciclo quedaba en blanco sin errores (417900b).
 - Marca `INTENTIONAL ANTI-PATTERN` en cada punto donde `cart` pierde su versión (e207e9d).
 
-[Sin publicar]: https://github.com/JDiegoG12/mfe-smells-poc/compare/v0.1.0...HEAD
+[Sin publicar]: https://github.com/JDiegoG12/mfe-smells-poc/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/JDiegoG12/mfe-smells-poc/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/JDiegoG12/mfe-smells-poc/releases/tag/v0.1.0
